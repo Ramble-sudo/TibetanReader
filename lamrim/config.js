@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "菩提道次第广论", "subtitle": "ལམ་རིམ་ཆེན་པོ · 藏汉多译逐句自测", "desc": "菩提道次第广论藏汉多译逐句自测：先显藏文，点击揭晓法尊译，附妙译、陈译参考，含藏语发音与离线安装。", "appleTitle": "广论自测", "exportName": "广论多译_学习记录", "theme": "#0f6e56", "refM": "妙译", "refC": "陈译", "key": "tr_lamrim_v4"};

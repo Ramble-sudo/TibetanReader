@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "藏汉句读", "subtitle": "萨迦格言 · 国王规 · 水树论等藏汉逐句自测", "desc": "藏汉句读逐句自测：先显藏文，点击揭晓汉译，附词语注释与藏语发音，完全离线可用。", "appleTitle": "藏汉句读", "exportName": "藏汉句读_学习记录", "theme": "#0f6e56", "refM": "词语注释", "refC": "", "key": "tr_juedu_v1"};
