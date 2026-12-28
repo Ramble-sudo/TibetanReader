@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "圣妙吉祥真实名经", "subtitle": "藏汉对照逐句自测", "desc": "圣妙吉祥真实名经藏汉对照逐句自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "真实名经", "exportName": "真实名经_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_realname_v1"};
