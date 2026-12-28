@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "藏汉对照合集 · 23部", "subtitle": "23 部藏汉逐句自测", "desc": "23 部藏汉对照典籍逐句自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "藏汉合集", "exportName": "藏汉合集_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_collection_v1"};
