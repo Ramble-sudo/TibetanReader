@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "白度母赞", "subtitle": "藏汉逐句自测", "desc": "《白度母赞》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "白度母赞", "exportName": "白度母赞_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b36_v1"};

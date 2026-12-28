@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "药师八佛念诵仪轨", "subtitle": "藏汉逐句自测", "desc": "《药师八佛念诵仪轨》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "药师八佛念诵仪轨", "exportName": "药师八佛念诵仪轨_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b41_v1"};

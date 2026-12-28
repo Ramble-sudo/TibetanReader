@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "二十一度母礼赞文", "subtitle": "藏汉逐句自测", "desc": "《二十一度母礼赞文》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "二十一度母礼赞文", "exportName": "二十一度母礼赞文_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b35_v1"};

@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "菩提心释", "subtitle": "藏汉逐句自测", "desc": "《菩提心释》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "菩提心释", "exportName": "菩提心释_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b23_v1"};

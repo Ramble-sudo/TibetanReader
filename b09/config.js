@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "证道歌", "subtitle": "藏汉逐句自测", "desc": "《证道歌》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "证道歌", "exportName": "证道歌_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b09_v1"};

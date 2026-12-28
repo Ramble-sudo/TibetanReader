@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "劝于暇满身取心实偈", "subtitle": "藏汉逐句自测", "desc": "《劝于暇满身取心实偈》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "劝于暇满身取心实偈", "exportName": "劝于暇满身取心实偈_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b12_v1"};

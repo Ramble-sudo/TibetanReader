@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "内法王赞", "subtitle": "藏汉逐句自测", "desc": "《内法王赞》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "内法王赞", "exportName": "内法王赞_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b10_v1"};

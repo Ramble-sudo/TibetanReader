@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "赛仓仁波切守斋法", "subtitle": "藏汉逐句自测", "desc": "《赛仓仁波切守斋法》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "赛仓仁波切守斋法", "exportName": "赛仓仁波切守斋法_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b13_v1"};

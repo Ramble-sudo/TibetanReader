@@ -1,0 +1,32 @@
+{
+  "name": "文殊菩萨赞 · 藏汉逐句自测",
+  "short_name": "文殊菩萨赞",
+  "description": "《文殊菩萨赞》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。",
+  "lang": "zh-CN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0f6e56",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

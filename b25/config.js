@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "佛教术语", "subtitle": "藏汉逐句自测", "desc": "《佛教术语》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "佛教术语", "exportName": "佛教术语_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b25_v1"};

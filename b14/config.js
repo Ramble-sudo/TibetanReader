@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "具誓大士作供施法摄略", "subtitle": "藏汉逐句自测", "desc": "《具誓大士作供施法摄略》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "具誓大士作供施法摄略", "exportName": "具誓大士作供施法摄略_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b14_v1"};

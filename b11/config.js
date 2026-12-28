@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "三怙主三寿天", "subtitle": "藏汉逐句自测", "desc": "《三怙主三寿天》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "三怙主三寿天", "exportName": "三怙主三寿天_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b11_v1"};

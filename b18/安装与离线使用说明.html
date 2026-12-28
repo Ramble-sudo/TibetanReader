@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6e56">
+<title>安装与离线使用说明 · 菩提道次第广论藏汉多译</title>
+<style>
+:root{--bg:#f7f6f2;--surface:#fff;--line:#e5e3da;--text:#24231f;--muted:#7a776e;--accent:#0f6e56;--accent-soft:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.75;
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right))
+  calc(64px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+button{font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1efe8}
+code{background:#f1efe8;padding:1px 5px;border-radius:4px;font-size:13px}
+ul{padding-left:20px}li{margin:5px 0}
+.hidden{display:none}
+@media(max-width:600px){
+  .wrap{padding:calc(12px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    calc(48px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
+  h1{font-size:19px}
+  .card{padding:13px}
+  table{font-size:13px;display:block;overflow-x:auto}
+  th,td{white-space:normal;word-break:break-word}
+  .backbtn{display:block;width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><button class="backbtn" onclick="location.href='index.html'">← 返回自测</button>
+<button class="sm" id="btnVar" onclick="toggleVar()" style="float:right">繁體</button></p>
+
+<div id="body-s">
+<h1>菩提道次第广论 · 藏汉多译逐句自测</h1>
+<p class="sub">ལམ་རིམ་ཆེན་པོ · 藏汉对照 · 藏语发音 · 离线安装说明</p>
+
+<p>本应用把《菩提道次第广论》藏汉多译对照本按段落整理为 <b>12,327 句逐句对照</b>：先显示藏文，点击或按键揭晓【法译】（法尊法师直译），并可为每句播放<b>藏语发音</b>；同一段落还附有【妙译】【陈译】两种参考译注，便于深入研读。</p>
+
+<h2>「安装离线版」按钮</h2>
+<div class="card">
+<ul>
+<li><b>出现条件</b>：通过 http/https 打开、浏览器完成清单与离线缓存校验、且尚未安装过该应用时，顶部会自动出现绿色「安装离线版」按钮。</li>
+<li><b>点击后</b>：浏览器弹出系统安装确认，点「安装」即可将应用添加到桌面或主屏幕，以独立窗口打开。</li>
+<li><b>没看到按钮</b>：可用浏览器地址栏右侧的安装图标，或菜单中的「安装此应用」；iPhone Safari 用「分享 → 添加到主屏幕」。</li>
+</ul>
+</div>
+
+<h2>「离线缓存」状态对照</h2>
+<table>
+<tr><th>状态</th><th>含义</th></tr>
+<tr><td>检测中…</td><td>正在检查 Service Worker 支持情况</td></tr>
+<tr><td>正在缓存离线资源…</td><td>首次打开，正在缓存页面、简繁数据与音频索引</td></tr>
+<tr><td>离线资源已就绪，可断网使用</td><td>核心资源缓存完成；做题、揭晓、注释、简繁切换均可离线，音频在首次播放后按需缓存</td></tr>
+<tr><td>目前离线，使用已缓存数据</td><td>当前无网络，正在使用本地缓存</td></tr>
+<tr><td>已安装为离线应用</td><td>已作为独立 PWA 安装</td></tr>
+<tr><td>需通过 http/https 打开方可安装离线版</td><td>以本地文件 <code>file://</code> 打开时可正常做题，但浏览器不允许注册离线缓存</td></tr>
+<tr><td>离线缓存注册失败</td><td>浏览器环境限制，仍可在线使用</td></tr>
+</table>
+<p>设置里的「检查更新」可拉取新版本；自评、错句重练、收藏与进度保存在本机浏览器，换设备可「导出学习记录 (JSON)」备份。</p>
+
+<h2>桌面端安装步骤（Chrome / Edge）</h2>
+<ol>
+<li>用桌面浏览器打开在线链接，等待数秒，状态显示「离线资源已就绪」。</li>
+<li>任选其一：
+<ul>
+<li>点右上角绿色<b>「安装离线版」</b>→「安装」；</li>
+<li>点地址栏右侧的<b>安装图标</b>（显示器带下箭头 / ⊕）→「安装」；</li>
+<li>点右上角<b>「⋮」/「…」菜单</b> →「投放、保存和共享 → 安装此应用」（Edge 为「应用 → 将此站点作为应用安装」）。</li>
+</ul></li>
+<li>安装后桌面／开始菜单出现「广论自测」图标，双击以独立窗口打开，断网也能做题、看参考译注、听发音。</li>
+</ol>
+
+<h2>手机端安装</h2>
+<ul>
+<li><b>Android Chrome</b>：打开链接 →「⋮」→「安装应用」。</li>
+<li><b>iPhone Safari</b>：打开链接 →「分享」→「添加到主屏幕」。</li>
+</ul>
+
+<h2>功能与快捷键</h2>
+<ul>
+<li><b>发音</b>：每张卡片「▶ 发音」按钮（快捷键 <code>P</code>），设置里可调语速 0.5–2.0×。</li>
+<li><b>参考译注</b>：「参考译注」按钮（快捷键 <code>C</code>）展开本段【妙译】【陈译】。</li>
+<li><b>自测</b>：<code>空格/↵/→</code> 揭晓或下一句，<code>←</code> 上一句，<code>1/2/3</code> 译对／犹豫／没翻对，<code>S</code> 收藏，<code>I</code> 自译输入。</li>
+<li><b>册别筛选</b>：按上／中／下册筛选，支持错句重练、收藏、随机、简繁切换、字号调节。</li>
+</ul>
+
+<h2>卸载</h2>
+<p>桌面端地址栏输入 <code>chrome://apps</code>（Edge 为 <code>edge://apps</code>），右键「广论自测」→「卸载」；手机端长按图标→「移除」/「删除 App」。</p>
+</div>
+
+<div id="body-t" class="hidden"></div>
+</div>
+<script>
+window.LS_HELP_TRAD="\n<h1>菩提道次第廣論 · 藏漢多譯逐句自測</h1>\n<p class=\"sub\">ལམ་རིམ་ཆེན་པོ · 藏漢對照 · 藏語發音 · 離線安裝說明</p>\n\n<p>本應用把《菩提道次第廣論》藏漢多譯對照本按段落整理爲 <b>12,327 句逐句對照</b>：先顯示藏文，點擊或按鍵揭曉【法譯】（法尊法師直譯），並可爲每句播放<b>藏語發音</b>；同一段落還附有【妙譯】【陳譯】兩種參考譯註，便於深入研讀。</p>\n\n<h2>「安裝離線版」按鈕</h2>\n<div class=\"card\">\n<ul>\n<li><b>出現條件</b>：通過 http/https 打開、瀏覽器完成清單與離線緩存校驗、且尚未安裝過該應用時，頂部會自動出現綠色「安裝離線版」按鈕。</li>\n<li><b>點擊後</b>：瀏覽器彈出系統安裝確認，點「安裝」即可將應用添加到桌面或主屏幕，以獨立窗口打開。</li>\n<li><b>沒看到按鈕</b>：可用瀏覽器地址欄右側的安裝圖標，或菜單中的「安裝此應用」；iPhone Safari 用「分享 → 添加到主屏幕」。</li>\n</ul>";
+function toggleVar(){
+  var s=document.getElementById('body-s'),t=document.getElementById('body-t'),b=document.getElementById('btnVar');
+  if(t.innerHTML===''){t.innerHTML=window.LS_HELP_TRAD}
+  var showT=s.style.display!=='none';
+  s.style.display=showT?'none':'';t.style.display=showT?'':'none';
+  b.textContent=showT?'简体':'繁體';
+}
+</script>
+</body>
+</html>

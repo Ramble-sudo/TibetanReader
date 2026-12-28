@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "修次中篇", "subtitle": "藏汉逐句自测", "desc": "《修次中篇》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "修次中篇", "exportName": "修次中篇_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b02_v1"};

@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "放生赎命念诵文", "subtitle": "藏汉逐句自测", "desc": "《放生赎命念诵文》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "放生赎命念诵文", "exportName": "放生赎命念诵文_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b17_v1"};
