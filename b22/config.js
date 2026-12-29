@@ -1,1 +1,1 @@
-window.READER_CFG={"title": "菩提心释(对勘版)", "subtitle": "藏汉逐句自测", "desc": "《菩提心释(对勘版)》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "菩提心释(对勘版)", "exportName": "菩提心释(对勘版)_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b22_v1"};
+window.READER_CFG={"title": "菩提心释(对勘版)", "subtitle": "藏汉双译逐句对照", "desc": "《菩提心释》藏汉双译逐句自测：先显藏文，揭晓蒋扬仁钦译注对勘本，展开参考译注对照另一汉译本，含藏语发音与离线安装。", "appleTitle": "菩提心释(对勘版)", "exportName": "菩提心释(对勘版)_学习记录", "theme": "#0f6e56", "refM": "菩提心释（另一汉译）", "refC": "", "key": "tr_b22_mt"};
