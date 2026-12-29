@@ -1,0 +1,32 @@
+{
+  "name": "辩了不了义善说藏论 · 藏汉逐句自测",
+  "short_name": "辩了不了义善说藏论",
+  "description": "《辩了不了义善说藏论》卷一至卷五汉译逐句自测版，藏文原文待补；支持收藏、自评、字号调节与离线安装。",
+  "lang": "zh-CN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0f6e56",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
