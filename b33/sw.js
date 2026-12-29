@@ -1,5 +1,5 @@
 /* 藏汉对照逐句自测 · 离线缓存 Service Worker */
-var CACHE = 'tr-b33-v1-5fe2f06f56';
+var CACHE = 'tr-b33-v1-5fe2f06f56-nav1';
 var ASSETS = [
   'index.html',
   'config.js',

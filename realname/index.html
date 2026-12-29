@@ -51,8 +51,28 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
   font-size:13px;color:var(--muted);margin-bottom:18px}
 .meta .where{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tag{background:#f1efe8;padding:2px 8px;border-radius:6px;font-size:12px}
-.progress{height:4px;background:#eeeae0;border-radius:3px;margin-bottom:20px;overflow:hidden}
+.progress{height:4px;background:#eeeae0;border-radius:3px;margin-bottom:20px;overflow:hidden;cursor:pointer}
 .progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.jump{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.jump input{width:56px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 4px;
+  background:var(--surface);font-size:13px}
+.searchbar{position:relative;margin-bottom:14px}
+.searchbar .sin{display:flex;gap:8px;align-items:center}
+.searchbar input[type=search]{flex:1 1 auto;min-width:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.searchres{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:340px;overflow:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.10);display:none}
+.searchres.show{display:block}
+.searchres .ri{padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.searchres .ri:last-child{border-bottom:0}
+.searchres .ri:hover{background:var(--accent-soft)}
+.searchres .rn{display:inline-block;min-width:46px;color:var(--accent);font-size:12px;font-weight:600}
+.searchres .rt{color:var(--muted);font-size:12px;margin-right:8px}
+.searchres .rx{color:var(--text);font-size:13px}
+.searchres .rempty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+.searchres .rmore{padding:8px 12px;text-align:center;color:var(--muted);font-size:12px;background:#faf9f5}
+mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
 .tib-box{font-size:var(--tib-size);min-height:78px;margin:4px 0 22px;word-break:break-word}
 .answer{border-top:1px dashed var(--line);padding-top:18px;min-height:74px}
 .mask{height:52px;border-radius:9px;background:#f3f1ea;display:flex;align-items:center;justify-content:center;
@@ -118,6 +138,9 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
   .chips{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .chips button{width:100%;min-height:36px;padding:6px 4px;font-size:12px;white-space:nowrap;text-align:center}
   .filters>#btnGlossOnly,.filters>#btnShuffle{flex:1 1 calc(50% - 4px);min-height:36px;margin:0;text-align:center}
+  .searchbar input[type=search]{font-size:16px;padding:10px 12px;min-height:40px}
+  .searchbar .sin>button{min-height:40px}
+  .jump input{width:52px;font-size:13px}
   .card{padding:16px 14px;border-radius:12px}
   .meta{font-size:12px;margin-bottom:12px}
   .tib-box{min-height:60px;margin:2px 0 14px}
@@ -186,6 +209,14 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
   </div>
   <button class="sm" id="btnGlossOnly" title="只看附参考译注的句子">有参考译注</button>
   <button class="sm" id="btnShuffle">随机</button>
+</div>
+
+<div class="searchbar" id="searchbar">
+  <div class="sin">
+    <input type="search" id="txtSearch" placeholder="搜索藏文或汉译，回车定位" autocomplete="off" aria-label="搜索">
+    <button class="sm" id="btnSearchGo">搜索</button>
+  </div>
+  <div class="searchres" id="searchRes"></div>
 </div>
 
 <div id="app"></div>
@@ -277,7 +308,9 @@ var T=function(){return S.variant==='繁体'?({
   export:'導出學習記錄',reset:'清空自評與進度',tibSize:'藏文字號',zhSize:'中文字號',
   variant:'繁體',notReview:'暫無錯句，先去「全部」練習吧',
   notStar:'暫無收藏',chunk:'整偈/整段',speak:'發音',speakStop:'停止',noAudio:'本句暫無發音',
-  speedLbl:'發音語速',speedTest:'試聽'}):({
+  speedLbl:'發音語速',speedTest:'試聽',searchPh:'搜尋藏文或漢譯，回車定位',searchBtn:'搜尋',
+  searchNone:'未找到相符句子',searchMore:'僅顯示前 30 筆，請輸入更多字縮小範圍',
+  jumpTip:'輸入序號後按回車跳轉'}):({
   all:'全部',review:'错句重练',star:'收藏',works:'作品',mask:'点击或按空格显示对应汉译',
   show:'显示译文',next:'下一句',prev:'上一句',again:'重头开始',gloss:'参考译注',
   glossHint:'',noGloss:'本段暂无其他译本',
@@ -288,7 +321,9 @@ var T=function(){return S.variant==='繁体'?({
   export:'导出学习记录',reset:'清空自评与进度',tibSize:'藏文字号',zhSize:'中文字号',
   variant:'繁体',notReview:'暂无错句，先去「全部」练习吧',
   notStar:'暂无收藏',chunk:'整偈/整段',speak:'发音',speakStop:'停止',noAudio:'本句暂无发音',
-  speedLbl:'发音语速',speedTest:'试听'})};
+  speedLbl:'发音语速',speedTest:'试听',searchPh:'搜索藏文或汉译，回车定位',searchBtn:'搜索',
+  searchNone:'未找到匹配句子',searchMore:'仅显示前 30 条，请输入更多字缩小范围',
+  jumpTip:'输入序号后按回车跳转'})};
 
 function cardsOfVariant(){return D().cards}
 function refOf(pid){var r=D().refs[String(pid)];return r||{}}
@@ -343,6 +378,8 @@ function syncStatic(){
   set('btnInstall',tr?'安裝離線版':'安装离线版');
   set('lblOffline',tr?'離線緩存':'离线缓存');
   set('btnUpdate',tr?'檢查更新':'检查更新');
+  var sp=document.getElementById('txtSearch');if(sp)sp.placeholder=tr?'搜尋藏文或漢譯，回車定位':'搜索藏文或汉译，回车定位';
+  set('btnSearchGo',tr?'搜尋':'搜索');
   updatePwaUI();
   var hb=document.getElementById('hintbar');
   if(hb)hb.innerHTML=tr
@@ -389,9 +426,10 @@ function render(){
   var h='<div class="card">';
   h+='<div class="meta"><div class="where"><span class="tag">'+esc(volName)+'</span>'
     +'<span>'+esc(T2.chunk)+' · 第 '+c.page+' 页</span></div>'
-    +'<div>'+(pos+1)+' / '+total+'</div></div>';
-  h+='<div class="progress"><i style="width:'+pct+'%"></i></div>';
-  h+='<div class="tib tib-box">'+esc(c.tib)+'</div>';
+    +'<div class="jump"><span>第 <input id="jumpInput" type="number" min="1" max="'+total+'" value="'+(pos+1)+'" title="'+esc(T2.jumpTip)+'"> / '+total+'</span></div></div>';
+  h+='<div class="progress" id="barProg" title="'+esc(T2.jumpTip)+'"><i style="width:'+pct+'%"></i></div>';
+  h+=c.tib?'<div class="tib tib-box">'+esc(c.tib)+'</div>'
+    :'<div class="tib-box" style="font-family:system-ui;font-size:14px;color:var(--muted);opacity:.75">藏文原文待补 · 仅汉译逐句版</div>';
   h+='<div class="mywrap'+(S.showInput?' show':'')+'"><label>'+esc(T2.myInput)+'</label>'
     +'<textarea id="myText" placeholder="...">'+esc(S.myText)+'</textarea></div>';
   h+='<div class="answer">';
@@ -443,6 +481,26 @@ function bindCard(){
     S.revealed=false;S.showGloss=false;S.myText='';save('cardId',S.cardId);render();
   };
   by('btnMain').onclick=main;
+  var ji=by('jumpInput');
+  if(ji){
+    var doJump=function(){
+      var n=parseInt(ji.value,10);
+      if(isNaN(n)){ji.value=S.order.indexOf(c.id)+1;return}
+      n=Math.max(1,Math.min(S.order.length,n));
+      S.cardId=S.order[n-1];S.revealed=false;S.showGloss=false;S.myText='';
+      save('cardId',S.cardId);render();
+    };
+    ji.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();doJump()}};
+    ji.onchange=doJump;
+    ji.onfocus=function(){this.select()};
+  }
+  var bp=by('barProg');
+  if(bp)bp.onclick=function(e){
+    var r=this.getBoundingClientRect(), f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+    var n=Math.max(1,Math.min(S.order.length,Math.round(f*S.order.length)));
+    S.cardId=S.order[n-1];S.revealed=false;S.showGloss=false;S.myText='';
+    save('cardId',S.cardId);render();
+  };
   var bs=by('btnSpeak');if(bs)bs.onclick=function(){playSpeak(c.id)};
   var mask=by('mask');if(mask)mask.onclick=function(){S.revealed=true;render()};
   by('btnPrev').onclick=function(){
@@ -480,6 +538,80 @@ function bindCard(){
     };
   });
 }
+var SEARCH={timer:null};
+function hi(s,q){
+  if(!q)return esc(s);
+  var i=s.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0)return esc(s);
+  return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));
+}
+function snippet(s,q,max){
+  s=String(s||'').replace(/\s+/g,' ').trim();
+  var i=q&&q.length>1?s.toLowerCase().indexOf(q.toLowerCase()):-1;
+  if(i<0)return s.length>max?s.slice(0,max)+'…':s;
+  var a=Math.max(0,i-14), b=Math.min(s.length,a+max);
+  return (a>0?'…':'')+s.slice(a,b)+(b<s.length?'…':'');
+}
+function closeSearch(){
+  var b=document.getElementById('searchRes');
+  if(b){b.classList.remove('show');b.innerHTML=''}
+}
+function gotoSearchCard(id){
+  var c=cardById(id);if(!c)return;
+  S.mode='all';S.glossOnly=false;
+  if(S.work!=='all'&&c.v!==S.work)S.work=c.v;
+  S.cardId=id;S.revealed=false;S.showGloss=false;S.myText='';
+  save('cardId',id);save('work',S.work);
+  buildOrder();render();closeSearch();
+}
+function doSearch(){
+  var inp=document.getElementById('txtSearch'), box=document.getElementById('searchRes');
+  if(!inp||!box)return;
+  var q=(inp.value||'').trim();
+  if(!q){closeSearch();return}
+  var cards=D().cards, isTib=/[\u0f00-\u0fff]/.test(q);
+  var needle=isTib?normTib(q):q.toLowerCase();
+  var hits=[], alt=S.variant==='简体'?window.READER_DATA_TRAD:window.READER_DATA_SIMP;
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    if(isTib){
+      if(normTib(c.tib).indexOf(needle)>=0)
+        hits.push({id:c.id,v:c.v,disp:c.tib,hl:''});
+    }else if((c.zh||'').toLowerCase().indexOf(needle)>=0){
+      hits.push({id:c.id,v:c.v,disp:c.zh,hl:q});
+    }
+    if(hits.length>=60)break;
+  }
+  // 简繁兼容：当前版本无命中时再搜另一版本，定位到同一句 id
+  if(!isTib&&!hits.length&&alt&&alt.cards){
+    for(var j=0;j<alt.cards.length;j++){
+      var az=alt.cards[j].zh||'';
+      if(az.toLowerCase().indexOf(needle)>=0)
+        hits.push({id:alt.cards[j].id,v:cards[j].v,disp:az,hl:q});
+      if(hits.length>=60)break;
+    }
+  }
+  var wmap={};D().works.forEach(function(w){wmap[w.id]=w.name});
+  var html=hits.slice(0,30).map(function(h){
+    var body=h.hl?hi(snippet(h.disp,h.hl,72),h.hl):esc(snippet(h.disp,'',72));
+    return '<div class="ri" data-id="'+h.id+'"><span class="rn">#'+h.id+'</span>'
+      +'<span class="rt">'+esc(wmap[h.v]||'')+'</span><span class="rx">'+body+'</span></div>';
+  }).join('');
+  if(!hits.length)html='<div class="rempty">'+esc(T().searchNone)+'</div>';
+  else if(hits.length>30)html+='<div class="rmore">'+esc(T().searchMore)+'</div>';
+  box.innerHTML=html;box.classList.add('show');
+  box.querySelectorAll('.ri').forEach(function(el){
+    el.onclick=function(){gotoSearchCard(+el.dataset.id)};
+  });
+}
+var si=document.getElementById('txtSearch'), sb=document.getElementById('btnSearchGo');
+si.oninput=function(){clearTimeout(SEARCH.timer);SEARCH.timer=setTimeout(doSearch,120)};
+si.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();
+  var first=document.querySelector('#searchRes .ri');if(first)first.click();else doSearch()}};
+sb.onclick=function(){doSearch();var first=document.querySelector('#searchRes .ri');if(first)first.click()};
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#searchbar'))closeSearch();
+});
 function switchVariant(){
   var cur=curCard(), id=cur?cur.id:null;
   S.variant=S.variant==='简体'?'繁体':'简体';save('variant',S.variant);
@@ -530,6 +662,8 @@ document.addEventListener('keydown',function(e){
     var b=document.getElementById('btnInput');if(b)b.click();
   }else if(e.key==='p'||e.key==='P'){
     var c=curCard();if(c)playSpeak(c.id);
+  }else if(e.key==='/'){
+    e.preventDefault();document.getElementById('txtSearch').focus();
   }
 });
 var PWA={state:'init',prompt:null,reg:null,standalone:false};
