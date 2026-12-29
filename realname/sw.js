@@ -1,5 +1,5 @@
 /* 藏汉对照逐句自测 · 离线缓存 Service Worker */
-var CACHE = 'tr-realname-v1-51b552ce12-nav1';
+var CACHE = 'tr-realname-v1-51b552ce12';
 var ASSETS = [
   'index.html',
   'config.js',
