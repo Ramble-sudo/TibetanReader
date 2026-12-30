@@ -1,1 +1,1 @@
-window.READER_CFG={"title": "辩了不了义善说藏论", "subtitle": "汉译逐句版 · 藏文待补", "desc": "《辩了不了义善说藏论》卷一至卷五汉译逐句自测版，藏文原文待补；支持收藏、自评、字号调节与离线安装。", "appleTitle": "辩了不了义善说藏论", "exportName": "辩了不了义善说藏论_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b27_v1"};
+window.READER_CFG={"title": "辩了不了义善说藏论", "subtitle": "藏汉逐句自测", "desc": "《辩了不了义善说藏论》卷一至卷五藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "辩了不了义善说藏论", "exportName": "辩了不了义善说藏论_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b27_v1"};

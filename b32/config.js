@@ -1,1 +1,1 @@
-window.READER_CFG={"title": "菩提道次第摄颂", "subtitle": "仅汉译逐句自测（藏文待补）", "desc": "《菩提道次第摄颂》法尊法师译，仅汉译逐句自测，藏文纯文本待补；含离线安装与跳转搜索。", "appleTitle": "菩提道次第摄颂", "exportName": "菩提道次第摄颂_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b32_zh"};
+window.READER_CFG={"title": "菩提道次第摄颂", "subtitle": "藏汉逐句自测", "desc": "《菩提道次第摄颂》法尊法师译，藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "菩提道次第摄颂", "exportName": "菩提道次第摄颂_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b32_zh"};
