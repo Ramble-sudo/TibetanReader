@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "中观根本慧论", "subtitle": "藏汉逐偈自测 · 448 偈", "desc": "《中观根本慧论》藏汉逐偈对照自测：每偈藏文四句，先显藏文，点击揭晓鸠摩罗什译，含藏语发音与离线安装。", "appleTitle": "中观根本慧论", "exportName": "中观根本慧论_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b29_v1"};
