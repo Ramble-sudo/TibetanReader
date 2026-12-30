@@ -1,0 +1,1 @@
+window.READER_CFG={"title": "修心八颂", "subtitle": "藏汉逐句自测", "desc": "《修心八颂》藏汉逐句对照自测：先显藏文，点击揭晓汉译，含藏语发音与离线安装。", "appleTitle": "修心八颂", "exportName": "修心八颂_学习记录", "theme": "#0f6e56", "refM": "", "refC": "", "key": "tr_b07_v1"};
