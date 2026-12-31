@@ -79,6 +79,26 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
   color:var(--muted);font-size:14px;cursor:pointer;user-select:none}
 .mask:hover{background:#ece9e0}
 .zh-box{font-size:var(--zh-size);white-space:pre-line}
+/* 多译并列 + 备注独立 */
+.trans-list{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#faf9f5;margin-bottom:2px}
+.trans-row{display:flex;gap:12px;padding:12px 14px;align-items:flex-start}
+.trans-row+.trans-row{border-top:1px solid var(--line)}
+.trans-row.main{background:var(--surface)}
+.trans-tag{flex:0 0 96px;font-size:12px;color:var(--accent);font-weight:600;line-height:1.6;
+  padding-top:2px;word-break:break-word}
+.trans-text{flex:1;font-size:var(--zh-size);white-space:pre-line;word-break:break-word;line-height:1.7}
+.notes-box{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#faf9f5;overflow:hidden}
+.notes-box summary{cursor:pointer;padding:9px 13px;font-size:13px;color:var(--muted);user-select:none}
+.notes-box summary:hover{background:#f3f1ea}
+.notes-box .body{padding:0 13px 12px;font-size:13px;color:var(--muted);line-height:1.7}
+.note-item{padding:5px 0;border-top:1px dashed var(--line)}
+.note-item:first-child{border-top:0}
+.note-item .note-tag{color:var(--accent);font-weight:600;margin-right:6px;font-size:12px}
+.grp-refs{margin:4px 0 0;padding:6px 10px 6px 40px;font-size:13px;color:var(--muted);
+  border-top:1px dashed var(--line)}
+.grp-refs .trans-row{padding:6px 0}
+.grp-refs .trans-tag{flex-basis:72px;font-size:11px}
+.grp-refs .trans-text{font-size:14px}
 .grp-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
   padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600}
 .zh-list{margin:0;padding:0;list-style:none}
@@ -183,6 +203,9 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
   padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:6px}
   .gloss summary{padding:10px 12px}
   .gloss td:first-child{width:40%}
+  .trans-row{flex-direction:column;gap:4px;padding:10px 12px}
+  .trans-tag{flex:auto;font-size:11px;padding-top:0}
+  .grp-refs{padding-left:8px}
   .zh-row{gap:8px;flex-wrap:wrap}
   .zh-body{flex:1 1 100%;order:2}
   .zh-num{order:1}
@@ -232,7 +255,7 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
     <button class="sm" data-mode="review"><span id="txtReview">错句重练</span> <span id="revN">0</span></button>
     <button class="sm" data-mode="star"><span id="txtStar">收藏</span> <span id="starN">0</span></button>
   </div>
-  <button class="sm" id="btnGlossOnly" title="只看附参考译注的句子">有参考译注</button>
+  <button class="sm" id="btnGlossOnly" title="只看附其他译本对照的句子">有多译对照</button>
   <button class="sm" id="btnShuffle">随机</button>
 </div>
 
@@ -345,13 +368,14 @@ var D=function(){return S.variant==='繁体'?window.READER_DATA_TRAD:window.READ
 var T=function(){return S.variant==='繁体'?({
   all:'全部',review:'錯句重練',star:'收藏',works:'作品',mask:'點擊或按空格顯示對應漢譯',
   maskGroupPre:'點擊或按空格顯示對應 ',maskGroupPost:' 句漢譯',chunkGroup:'整段對照',
-  grpTip:'同一藏文長句對應以下多句漢譯，可逐句自評或收藏',grpRef:'本段參考譯註',
-  show:'顯示譯文',next:'下一句',prev:'上一句',again:'重頭開始',gloss:'參考譯註',
+  grpTip:'同一藏文長句對應以下多句漢譯，可逐句自評或收藏',grpRef:'本段譯本對照',
+  show:'顯示譯文',next:'下一句',prev:'上一句',again:'重頭開始',gloss:'譯本對照',
   glossHint:'',noGloss:'本段暫無其他譯本',
+  mainTrans:'主譯',notes:'備註',notesHint:'校勘、梵藏括註與科判等，不與譯文混排',
   ok:'我譯對了',maybe:'不太確定',miss:'沒翻對',starOn:'已收藏',starOff:'收藏',
   myInput:'先寫下自己的譯文，再揭曉對照',myInputBtn:'自譯輸入',compare:'對照提示',typed:'我的譯文',
   ref:'參考譯文',empty:'當前範圍內沒有句子',revealFirst:'註釋含漢義，已為你揭曉譯文',
-  stat:'已自評 N 句',onlyGloss:'有參考譯註',shuffle:'隨機',settings:'設置',
+  stat:'已自評 N 句',onlyGloss:'有多譯對照',shuffle:'隨機',settings:'設置',
   export:'導出學習記錄',reset:'清空自評與進度',tibSize:'藏文字號',zhSize:'中文字號',
   variant:'繁體',notReview:'暫無錯句，先去「全部」練習吧',
   notStar:'暫無收藏',chunk:'整偈/整段',speak:'發音',speakStop:'停止',noAudio:'本句暫無發音',
@@ -360,13 +384,14 @@ var T=function(){return S.variant==='繁体'?({
   jumpTip:'輸入序號後按回車跳轉'}):({
   all:'全部',review:'错句重练',star:'收藏',works:'作品',mask:'点击或按空格显示对应汉译',
   maskGroupPre:'点击或按空格显示对应 ',maskGroupPost:' 句汉译',chunkGroup:'整段对照',
-  grpTip:'同一藏文长句对应以下多句汉译，可逐句自评或收藏',grpRef:'本段参考译注',
-  show:'显示译文',next:'下一句',prev:'上一句',again:'重头开始',gloss:'参考译注',
+  grpTip:'同一藏文长句对应以下多句汉译，可逐句自评或收藏',grpRef:'本段译本对照',
+  show:'显示译文',next:'下一句',prev:'上一句',again:'重头开始',gloss:'译本对照',
   glossHint:'',noGloss:'本段暂无其他译本',
+  mainTrans:'主译',notes:'备注',notesHint:'校勘、梵藏括注与科判等，不与译文混排',
   ok:'我译对了',maybe:'不太确定',miss:'没翻对',starOn:'已收藏',starOff:'收藏',
   myInput:'先写下自己的译文，再揭晓对照',myInputBtn:'自译输入',compare:'对照提示',typed:'我的译文',
   ref:'参考译文',empty:'当前范围内没有句子',revealFirst:'注释含汉义，已为你揭晓译文',
-  stat:'已自评 N 句',onlyGloss:'有参考译注',shuffle:'随机',settings:'设置',
+  stat:'已自评 N 句',onlyGloss:'有多译对照',shuffle:'随机',settings:'设置',
   export:'导出学习记录',reset:'清空自评与进度',tibSize:'藏文字号',zhSize:'中文字号',
   variant:'繁体',notReview:'暂无错句，先去「全部」练习吧',
   notStar:'暂无收藏',chunk:'整偈/整段',speak:'发音',speakStop:'停止',noAudio:'本句暂无发音',
@@ -381,6 +406,59 @@ function refLines(r){
   if(r.m)out.push({k:CFG.refM||'参考译本一',t:r.m});
   if(r.c)out.push({k:CFG.refC||'参考译本二',t:r.c});
   return out;
+}
+/* 把校勘注、梵藏括注、科判品名等从译文中抽出，返回 {clean, notes}。
+   仅作呈现层分离，绝不改动原始数据与音频 hash；抽后正文过短则放弃抽离。 */
+var NOTE_PATS=[
+  /(?:雖然)?對勘(?:版本|版|本)?[^。]*?(?:應是錯誤|應該為誤|誤寫|改為|應理解|應當理解|寫的是|⽤的是)[^。]*。/g,
+  /註：「[^」]*」。?/g,
+  /（(?:梵|藏|註|注|意即|又作|亦作|按)[^）]*）/g,
+  /第[一二三四五六七八九十⼀-⼗]+品(?:ÑÑ[^Ñ]*ÑÑ終)?。?/g,
+  /(?:德格版|⾦寫版|納唐版|卓尼版)[^。]*。/g
+];
+function extractNotes(text){
+  var s=String(text||''), notes=[];
+  NOTE_PATS.forEach(function(re){
+    re.lastIndex=0;
+    s=s.replace(re,function(m){notes.push(m.replace(/\s+/g,'').trim());return ''});
+  });
+  s=s.replace(/ÑÑ/g,'').replace(/\s{2,}/g,' ').trim();
+  var han=(s.match(/[一-鿿⺀-⻿]/g)||[]).length;
+  if(han<4 && notes.length){return {clean:String(text||'').trim(),notes:[]}}
+  return {clean:s,notes:notes};
+}
+/* 主译名按配置键推断，避免改动各作品数据文件 */
+var MAIN_TRANS={
+  tr_b20_mt:'蒋扬仁钦译',tr_b22_mt:'蒋扬仁钦译注',
+  tr_realname_v1:'释智七言译',tr_lamrim_v4:'法尊译'
+};
+/* 并列译本：主译 + 各对照译本；每项含 {k, clean, notes}。 */
+function transOf(c){
+  var T2=T(), out=[];
+  var m=extractNotes(c.zh);
+  out.push({k:CFG.mainTrans||MAIN_TRANS[CFG.key]||T2.mainTrans,clean:m.clean,notes:m.notes,main:true});
+  refLines(refOf(c.pid)).forEach(function(x){
+    var e=extractNotes(x.t);
+    out.push({k:x.k,clean:e.clean,notes:e.notes,main:false});
+  });
+  return out;
+}
+function renderNotes(items,T2,open){
+  var all=[];
+  items.forEach(function(it){it.notes.forEach(function(n){all.push({k:it.k,n:n})})});
+  if(!all.length)return '';
+  var h='<details class="notes-box"'+(open?' open':'')+'><summary>'+esc(T2.notes)+' ('+all.length+')'
+    +' <span style="color:var(--muted);font-weight:400;font-size:12px">'+esc(T2.notesHint)+'</span></summary><div class="body">';
+  all.forEach(function(x){h+='<div class="note-item"><span class="note-tag">【'+esc(x.k)+'】</span>'+esc(x.n)+'</div>'});
+  return h+'</div></details>';
+}
+function renderTrans(items){
+  var h='<div class="trans-list">';
+  items.forEach(function(it){
+    h+='<div class="trans-row'+(it.main?' main':'')+'"><div class="trans-tag">'+esc(it.k)+'</div>'
+      +'<div class="trans-text">'+esc(it.clean)+'</div></div>';
+  });
+  return h+'</div>';
 }
 function buildOrder(){
   var data=D(), set=S.review, star=S.star;
@@ -424,7 +502,7 @@ function syncStatic(){
   set('txtAll',tr?'全部':'全部');
   set('txtReview',tr?'錯句重練':'错句重练');
   set('txtStar',tr?'收藏':'收藏');
-  set('btnGlossOnly',tr?'有參考譯註':'有参考译注');
+  set('btnGlossOnly',tr?'有多譯對照':'有多译对照');
   set('btnShuffle',tr?'隨機':'随机');
   set('btnResetProg',tr?'清空自評與進度':'清空自评与进度');
   set('btnExportProg',tr?'導出學習記錄 (JSON)':'导出学习记录 (JSON)');
@@ -473,9 +551,9 @@ function renderGroup(u, T2){
   var pos=S.order.indexOf(u.id), total=S.order.length;
   var pct=total?Math.round((pos+1)/total*100):0;
   var volName=(D().works.filter(function(w){return w.id===u.vol})[0]||{}).name||u.vol;
-  var allRefs=[];
-  cards.forEach(function(cc,idx){
-    refLines(refOf(cc.pid)).forEach(function(x){allRefs.push({k:'#'+(idx+1)+' '+x.k,t:x.t})});
+  var allNotes=[];
+  cards.forEach(function(cc){
+    transOf(cc).forEach(function(it){it.notes.forEach(function(n){allNotes.push({k:it.k,n:n})})});
   });
   var h='<div class="card">';
   h+='<div class="meta"><div class="where"><span class="tag">'+esc(volName)+'</span>'
@@ -491,15 +569,25 @@ function renderGroup(u, T2){
     h+='<ul class="zh-list">';
     cards.forEach(function(cc,idx){
       var rating=S.ratings[cc.id], isStar=S.star.indexOf(cc.id)>=0;
+      var tr=transOf(cc), main=tr[0], refs=tr.slice(1);
       h+='<li class="zh-row'+(S.focusId===cc.id?' focus':'')+'" data-id="'+cc.id+'">'
         +'<span class="zh-num">'+(idx+1)+'</span>'
-        +'<div class="zh-body">'+esc(cc.zh)+'</div>'
+        +'<div class="zh-body">'+esc(main.clean)+'</div>'
         +'<div class="zh-mini">'
         +'<button class="sm'+(rating==='ok'?' picked':'')+'" data-r="ok" title="'+esc(T2.ok)+'">✓</button>'
         +'<button class="sm'+(rating==='maybe'?' picked':'')+'" data-r="maybe" title="'+esc(T2.maybe)+'">?</button>'
         +'<button class="sm'+(rating==='miss'?' picked':'')+'" data-r="miss" title="'+esc(T2.miss)+'">✗</button>'
         +'<button class="sm'+(isStar?' picked':'')+'" data-star="1" title="'+esc(isStar?T2.starOn:T2.starOff)+'">★</button>'
-        +'</div></li>';
+        +'</div>';
+      if(refs.length){
+        h+='<div class="grp-refs">';
+        refs.forEach(function(x){
+          if(x.clean)h+='<div class="trans-row"><div class="trans-tag">'+esc(x.k)+'</div>'
+            +'<div class="trans-text">'+esc(x.clean)+'</div></div>';
+        });
+        h+='</div>';
+      }
+      h+='</li>';
     });
     h+='</ul>';
   }else{
@@ -511,14 +599,13 @@ function renderGroup(u, T2){
   h+='<button class="speakBtn'+(spOn?' on':'')+'" id="btnSpeak" title="朗读本段藏文（快捷键 P）">'+esc(spOn?T2.speakStop:T2.speak)+'</button>';
   h+='<button class="primary" id="btnMain">'+(S.revealed?esc(pos<total-1?T2.next:T2.again):esc(T2.show))+'</button>';
   h+='<button id="btnPrev">'+esc(T2.prev)+'</button>';
-  if(allRefs.length) h+='<button id="btnGloss" class="'+(S.showGloss?'on':'')+'">'+esc(T2.gloss)+' ('+allRefs.length+')</button>';
+  if(allNotes.length) h+='<button id="btnGloss" class="'+(S.showGloss?'on':'')+'">'+esc(T2.notes)+' ('+allNotes.length+')</button>';
   h+='</div>';
   h+='<div class="speakMsg" id="speakMsg"></div>';
-  if(allRefs.length && S.showGloss){
-    h+='<details class="gloss" open><summary>'+esc(T2.grpRef)+'</summary><div class="body">';
-    allRefs.forEach(function(x){
-      h+='<div class="refblock"><div class="reftag">【'+esc(x.k)+'】</div><div>'+esc(x.t)+'</div></div>';
-    });
+  if(allNotes.length){
+    h+='<details class="notes-box"'+(S.showGloss?' open':'')+'><summary>'+esc(T2.notes)+' ('+allNotes.length+')'
+      +' <span style="color:var(--muted);font-weight:400;font-size:12px">'+esc(T2.notesHint)+'</span></summary><div class="body">';
+    allNotes.forEach(function(x){h+='<div class="note-item"><span class="note-tag">【'+esc(x.k)+'】</span>'+esc(x.n)+'</div>'});
     h+='</div></details>';
   }
   h+='</div>';
@@ -535,7 +622,8 @@ function render(){
   var u=curUnit();
   if(u && u.size>1){renderGroup(u, T2);return;}
   var pos=S.order.indexOf(c.id), total=S.order.length;
-  var ref=refOf(c.pid), refs=refLines(ref);
+  var tr=transOf(c), noteCount=0;
+  tr.forEach(function(it){noteCount+=it.notes.length});
   var rating=S.ratings[c.id], isStar=S.star.indexOf(c.id)>=0;
   var pct=total?Math.round((pos+1)/total*100):0;
   var volName=(D().works.filter(function(w){return w.id===c.v})[0]||{}).name||c.v;
@@ -550,12 +638,18 @@ function render(){
     +'<textarea id="myText" placeholder="...">'+esc(S.myText)+'</textarea></div>';
   h+='<div class="answer">';
   if(S.revealed){
-    h+='<div class="zh-box">'+esc(c.zh)+'</div>';
-    if(S.showInput && S.myText.trim()){
-      var sim=similar(S.myText,c.zh);
-      h+='<div class="diff show"><b>'+esc(T2.compare)+'</b> · 字词重合度 '+Math.round(sim*100)+'%：'
-        +esc(T2.typed)+'「'+esc(S.myText.trim())+'」；'+esc(T2.ref)+'「'+esc(c.zh)+'」</div>';
+    var multi=tr.length>1;
+    if(multi){
+      h+=renderTrans(tr);
+    }else{
+      h+='<div class="zh-box">'+esc(tr[0].clean)+'</div>';
     }
+    if(S.showInput && S.myText.trim()){
+      var sim=similar(S.myText,tr[0].clean);
+      h+='<div class="diff show"><b>'+esc(T2.compare)+'</b> · 字词重合度 '+Math.round(sim*100)+'%：'
+        +esc(T2.typed)+'「'+esc(S.myText.trim())+'」；'+esc(T2.ref)+'「'+esc(tr[0].clean)+'」</div>';
+    }
+    h+=renderNotes(tr,T2,S.showGloss);
   }else{
     h+='<div class="mask" id="mask">'+esc(T2.mask)+'</div>';
   }
@@ -567,21 +661,13 @@ function render(){
   h+='<button id="btnPrev">'+esc(T2.prev)+'</button>';
   h+='<button id="btnStar" class="'+(isStar?'on':'')+'">'+(isStar?esc(T2.starOn):esc(T2.starOff))+'</button>';
   h+='<button id="btnInput" class="'+(S.showInput?'on':'')+'">'+esc(T2.myInputBtn)+'</button>';
-  if(refs.length) h+='<button id="btnGloss" class="'+(S.showGloss?'on':'')+'">'+esc(T2.gloss)+' ('+refs.length+')</button>';
+  if(noteCount) h+='<button id="btnGloss" class="'+(S.showGloss?'on':'')+'">'+esc(T2.notes)+' ('+noteCount+')</button>';
   h+='</div>';
   h+='<div class="speakMsg" id="speakMsg"></div>';
   h+='<div class="rate">';
   [['ok',T2.ok],['maybe',T2.maybe],['miss',T2.miss]].forEach(function(p){
     h+='<button class="sm'+(rating===p[0]?' picked':'')+'" data-r="'+p[0]+'">'+esc(p[1])+'</button>'});
   h+='</div>';
-  if(refs.length && S.showGloss){
-    h+='<details class="gloss" open><summary>'+esc(T2.gloss)+' <span style="color:var(--muted);font-weight:400;font-size:12px">'
-      +esc(T2.glossHint||'')+'</span></summary><div class="body">';
-    refs.forEach(function(x){
-      h+='<div class="refblock"><div class="reftag">【'+esc(x.k)+'】</div><div>'+esc(x.t)+'</div></div>';
-    });
-    h+='</div></details>';
-  }
   h+='</div>';
   app.innerHTML=h;
   bindCard();

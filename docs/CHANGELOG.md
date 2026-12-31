@@ -16,6 +16,15 @@
 | 修复 | `needs_audio()` 扩充为藏文字母/数字/元音附标/下加字，排除 `༄༅།།` 装饰符，消除 b01、b35 误报 | `pipeline/validate.py` `TIB_CHAR` |
 | 修改 | 全站 39 部统一刷新内核并同步 `gh_publish/`，清理 199 个不再被引用的历史残留 OPUS | `refresh_all.py --all`；`validate.py` 39/39 PASS；Chromium CDP 22 项交互测试通过 |
 
+## 2026-12-31（多译并列对照与备注独立，R-21 / C-16 / FR-18）
+
+| 类型 | 变更 | 影响范围 / 验证 |
+| --- | --- | --- |
+| 修改 | 多译呈现由「主译 + 折叠参考译注」改为「各译本同屏并列 + 独立备注区」：新增 `extractNotes()`（校勘注/梵藏括注/科判品名，含康熙兼容数字、短正文保护）、`transOf()`、`renderTrans()`、`renderNotes()`、`MAIN_TRANS` 主译名映射；聚合组每行可附对照译本、组底汇总备注 | `shell/index.html` |
+| 修改 | `btnGloss`/C 快捷键改控备注展开，筛选按钮与文案更名「有多译对照」；i18n 简繁同步增补 `mainTrans`/`notes`/`notesHint`；新增 `.trans-list`/`.notes-box` 等样式及移动端适配 | `shell/index.html` |
+| 覆盖 | 4 部多译：b20 中论三译（蒋扬仁钦/鸠摩罗什/叶少勇）、b22 菩提心释双译、realname 真实名经双译（释智/仁钦曲扎）、lamrim 广论三译（法尊/妙译/陈译） | `CFG.key` → `MAIN_TRANS` |
+| 验证 | headless Chromium CDP 测试：4 部多译并列行数=译本数、备注独立（中论校勘注 3 条、广论梵文括注 2 条）、单译作品 b27 无回退、简繁切换/快捷键/自评/筛选可用；`node --check` 通过；零数据/音频变更 | `/tmp/cdp_test.py`；`refresh_all.py --all` |
+
 ## 2026-12-31（b21 佛护论全书系统性补漏，R-20 / C-15）
 
 | 类型 | 变更 | 影响范围 / 验证 |

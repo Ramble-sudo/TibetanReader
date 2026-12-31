@@ -56,6 +56,8 @@ SUP_N=4 SUP_THREADS=2 python3 pipeline/synth_supervisor.py > /tmp/synth_sup.log 
 
 收尾脚本作用见 [ARCHITECTURE.md](ARCHITECTURE.md#3-音频指纹与池)：清掉本批 `.idx_todo_all_*.json`，写一份条目完整的 `.idx_rebuilt_0of1.json`（含 `dur_ms/chars/tib`），并列出缺失与 `.failed.json` 中属于本批的失败项。
 
+- **重要教训（2026-12-31）**：`load_pool()` 只从 `index.json` 与 `.idx_*.json` 补登，**不扫描磁盘 `*.opus`**；若历史分批清理了旧分片，磁盘上仍有大量已合成 OPUS 但无索引，会导致 `build.py` 误报缺音频、把已上线作品的 `audio/index.json` 写小（如 b27 从 2065 掉到 117）。因此每次 `refresh_all.py --all` 前建议先校验：扫描 `audio_pool/*.opus` 与 `load_pool()` 的差集，若有未登记 OPUS，写一份全盘补登分片 `.idx_full_0of1.json`（`{file,h,dur_ms,chars,tib}`，缺字段可留 0/空）即可恢复。补登只增索引条目、不改 OPUS 文件，安全幂等。
+
 ## 3. 常用命令速查
 
 | 目的 | 命令 |
