@@ -16,6 +16,16 @@
 | 修复 | `needs_audio()` 扩充为藏文字母/数字/元音附标/下加字，排除 `༄༅།།` 装饰符，消除 b01、b35 误报 | `pipeline/validate.py` `TIB_CHAR` |
 | 修改 | 全站 39 部统一刷新内核并同步 `gh_publish/`，清理 199 个不再被引用的历史残留 OPUS | `refresh_all.py --all`；`validate.py` 39/39 PASS；Chromium CDP 22 项交互测试通过 |
 
+## 2026-12-31（b21 佛护论全书系统性补漏，R-20 / C-15）
+
+| 类型 | 变更 | 影响范围 / 验证 |
+| --- | --- | --- |
+| 修复 | 佛护论（b21）旧 PDF 解析缺 `Td/TD/T*` 文本矩阵追踪，`y=0` 藏文块大量丢失（含 1-2 整段 683 字）；用最终版 `pdfrows_final.py` 重解析全书，1594 卡（原 1356），页码前缀清理，id/pid 1..1594 | `works/b21/data.json` |
+| 修复 | 清洗 25 张双栏/脚注混入汉译及 `7-17`/`321321` 编号的脏 `tib`，仅保留 U+0F00–U+0FFF 藏文字符；旧版此类卡片为 0 | `works/b21/data.json`、`docs/QUALITY.md` |
+| 修复 | 按清洗后正文重算精确待合成清单 103 条（原 265 条清单含 48 条脏文本、漏 30 条真实所需）；以温和参数（3×1 线程 + nice/ionice）补合成，并补登 26 条孤儿/规范化换 hash 的既有 opus，最后补合成 1 条 U+0FB0 规范化新句 | `audio_pool/.todo_b21final.json`、`.idx_rebuilt_0of1.json`、`tools/rebuild_pool_index.py` |
+| 修改 | 书架 b21 卡片数 1356→1594；全站统一内核（长句聚合段落对照）已覆盖 b21 | `gh_publish/index.html`、`pipeline/bookshelf.py` |
+| 验证 | `build.py b21` / `validate.py b21` PASS：卡片 1594 / 唯一藏文音频 1375 / 索引 1594 / 首尾句对齐；1-2（id=8）藏文与用户红框一致 | `pipeline/validate.py b21` |
+
 ## 2026-12-31（文档治理与交接）
 
 | 类型 | 变更 | 影响范围 / 验证 |
