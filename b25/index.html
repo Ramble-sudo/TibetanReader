@@ -79,6 +79,26 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
   color:var(--muted);font-size:14px;cursor:pointer;user-select:none}
 .mask:hover{background:#ece9e0}
 .zh-box{font-size:var(--zh-size);white-space:pre-line}
+.grp-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600}
+.zh-list{margin:0;padding:0;list-style:none}
+.zh-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.zh-row:first-child{padding-top:2px}
+.zh-row:last-child{border-bottom:0;padding-bottom:2px}
+.zh-row.focus{background:#fffdf4;border-radius:8px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.zh-num{flex:0 0 auto;min-width:24px;height:24px;line-height:24px;text-align:center;
+  border-radius:6px;background:#f1efe8;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.zh-row.focus .zh-num{background:var(--accent);color:#fff}
+.zh-body{flex:1 1 auto;min-width:0;font-size:var(--zh-size);white-space:pre-line}
+.zh-mini{flex:0 0 auto;display:flex;gap:4px;align-items:center}
+.zh-mini button{padding:3px 8px;font-size:12px;border-radius:6px;background:var(--surface)}
+.zh-mini button[data-r="ok"].picked{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.zh-mini button[data-r="maybe"].picked{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.zh-mini button[data-r="miss"].picked{background:var(--err-soft);border-color:var(--err);color:var(--err)}
+.zh-mini button[data-star].picked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.grp-tip{font-size:12px;color:var(--muted);margin:0 0 12px}
+.grp-gloss{padding:12px 0;border-top:1px solid var(--line);margin-top:4px}
+.grp-gloss .refblock{padding:8px 0}
 .mywrap{margin-bottom:14px;display:none}
 .mywrap.show{display:block}
 .mywrap label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
@@ -161,8 +181,13 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
 .refblock:last-child{border-bottom:0}
 .reftag{display:inline-block;background:var(--accent-soft);color:var(--accent);
   padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:6px}
-.gloss summary{padding:10px 12px}
+  .gloss summary{padding:10px 12px}
   .gloss td:first-child{width:40%}
+  .zh-row{gap:8px;flex-wrap:wrap}
+  .zh-body{flex:1 1 100%;order:2}
+  .zh-num{order:1}
+  .zh-mini{order:1;margin-left:auto}
+  .zh-mini button{min-height:30px;padding:2px 7px}
   .hintbar{display:none}
 }
 </style>
@@ -263,6 +288,26 @@ var S={
   order:[]
 };
 
+var UNITS=[], UNIT_OF={};
+// 把原始顺序中「藏文完全相同且非空」的相邻卡片聚合为一个段落单元。
+// 仅作呈现层合并：不改 tib、不改音频 hash，逐句自评/收藏/搜索仍按原卡片 id。
+function buildUnits(data){
+  var cards=data.cards, units=[], map={}, i=0;
+  while(i<cards.length){
+    var c=cards[i], t=(c.tib||'').trim(), key=t?normTib(t):'', j=i+1;
+    if(key){
+      while(j<cards.length && normTib(cards[j].tib||'')===key) j++;
+    }
+    var u={id:c.id, ids:[], cards:cards.slice(i,j), tib:c.tib, size:j-i, vol:c.v, page:c.page};
+    for(var k=i;k<j;k++){u.ids.push(cards[k].id);map[cards[k].id]=u}
+    units.push(u);
+    i=j;
+  }
+  UNITS=units; UNIT_OF=map;
+}
+function unitOf(id){return UNIT_OF[id]||null}
+function curUnit(){return UNIT_OF[S.cardId]||null}
+
 var AUDIO=null, AUDIO_ID=null, AUDIO_IDX={};
 function hasAudio(id){return !!AUDIO_IDX[String(id)]}
 function stopSpeak(){if(AUDIO){AUDIO.pause();AUDIO.currentTime=0}AUDIO_ID=null;updateSpeakBtn()}
@@ -299,6 +344,8 @@ function loadAudioIdx(){
 var D=function(){return S.variant==='繁体'?window.READER_DATA_TRAD:window.READER_DATA_SIMP};
 var T=function(){return S.variant==='繁体'?({
   all:'全部',review:'錯句重練',star:'收藏',works:'作品',mask:'點擊或按空格顯示對應漢譯',
+  maskGroupPre:'點擊或按空格顯示對應 ',maskGroupPost:' 句漢譯',chunkGroup:'整段對照',
+  grpTip:'同一藏文長句對應以下多句漢譯，可逐句自評或收藏',grpRef:'本段參考譯註',
   show:'顯示譯文',next:'下一句',prev:'上一句',again:'重頭開始',gloss:'參考譯註',
   glossHint:'',noGloss:'本段暫無其他譯本',
   ok:'我譯對了',maybe:'不太確定',miss:'沒翻對',starOn:'已收藏',starOff:'收藏',
@@ -312,6 +359,8 @@ var T=function(){return S.variant==='繁体'?({
   searchNone:'未找到相符句子',searchMore:'僅顯示前 30 筆，請輸入更多字縮小範圍',
   jumpTip:'輸入序號後按回車跳轉'}):({
   all:'全部',review:'错句重练',star:'收藏',works:'作品',mask:'点击或按空格显示对应汉译',
+  maskGroupPre:'点击或按空格显示对应 ',maskGroupPost:' 句汉译',chunkGroup:'整段对照',
+  grpTip:'同一藏文长句对应以下多句汉译，可逐句自评或收藏',grpRef:'本段参考译注',
   show:'显示译文',next:'下一句',prev:'上一句',again:'重头开始',gloss:'参考译注',
   glossHint:'',noGloss:'本段暂无其他译本',
   ok:'我译对了',maybe:'不太确定',miss:'没翻对',starOn:'已收藏',starOff:'收藏',
@@ -335,19 +384,25 @@ function refLines(r){
 }
 function buildOrder(){
   var data=D(), set=S.review, star=S.star;
-  var list=data.cards.filter(function(c){
-    if(S.work!=='all' && c.v!==S.work) return false;
-    if(S.mode==='review' && set.indexOf(c.id)<0) return false;
-    if(S.mode==='star' && star.indexOf(c.id)<0) return false;
-    if(S.glossOnly){var r=refOf(c.pid);if(!r.m&&!r.c)return false}
-    return true;
+  buildUnits(data);
+  var keep={};
+  data.cards.forEach(function(c){
+    if(S.work!=='all' && c.v!==S.work) return;
+    if(S.mode==='review' && set.indexOf(c.id)<0) return;
+    if(S.mode==='star' && star.indexOf(c.id)<0) return;
+    if(S.glossOnly){var r=refOf(c.pid);if(!r.m&&!r.c)return}
+    keep[c.id]=true;
   });
-  var arr=list.map(function(c){return c.id});
+  var arr=[];
+  UNITS.forEach(function(u){
+    for(var i=0;i<u.ids.length;i++){if(keep[u.ids[i]]){arr.push(u.id);break}}
+  });
   if(S.shuffle){
     for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}
   }
   S.order=arr;
-  if(arr.indexOf(S.cardId)<0) S.cardId=arr.length?arr[0]:null;
+  var u=UNIT_OF[S.cardId], uid=u?u.id:S.cardId;
+  S.cardId=arr.indexOf(uid)>=0?uid:(arr.length?arr[0]:null);
 }
 function cardById(id){var a=cardsOfVariant();return a[id-1]||null}
 function curCard(){return cardById(S.cardId)}
@@ -390,7 +445,9 @@ function syncChrome(){
   syncStatic();
   document.getElementById('btnVar').textContent=S.variant==='简体'?'繁体':'简体';
   document.getElementById('btnVar').classList.toggle('on',S.variant==='繁体');
-  document.getElementById('hdrCount').textContent=(CFG.subtitle||'藏汉逐句自测')+' · '+cardsOfVariant().length+' 句';
+  var nc=cardsOfVariant().length, nu=UNITS.length;
+  document.getElementById('hdrCount').textContent=(CFG.subtitle||'藏汉逐句自测')+' · '+nc+' 句'
+    +(nu&&nu<nc?'（'+nu+' 段对照）':'');
   document.getElementById('revN').textContent=S.review.length;
   document.getElementById('starN').textContent=S.star.length;
   document.getElementById('btnGlossOnly').classList.toggle('on',S.glossOnly);
@@ -411,6 +468,63 @@ function similar(a,b){
   var same=0;for(var k in ca){if(b.indexOf(k)>=0)same++}
   return same/Math.max(1,Object.keys(ca).length);
 }
+function renderGroup(u, T2){
+  var app=document.getElementById('app'), cards=u.cards, n=u.size;
+  var pos=S.order.indexOf(u.id), total=S.order.length;
+  var pct=total?Math.round((pos+1)/total*100):0;
+  var volName=(D().works.filter(function(w){return w.id===u.vol})[0]||{}).name||u.vol;
+  var allRefs=[];
+  cards.forEach(function(cc,idx){
+    refLines(refOf(cc.pid)).forEach(function(x){allRefs.push({k:'#'+(idx+1)+' '+x.k,t:x.t})});
+  });
+  var h='<div class="card">';
+  h+='<div class="meta"><div class="where"><span class="tag">'+esc(volName)+'</span>'
+    +'<span class="grp-tag">'+esc(T2.chunkGroup)+' · '+n+' 句</span>'
+    +'<span>'+esc(T2.chunk)+' · 第 '+u.page+' 页</span></div>'
+    +'<div class="jump"><span>第 <input id="jumpInput" type="number" min="1" max="'+total+'" value="'+(pos+1)+'" title="'+esc(T2.jumpTip)+'"> / '+total+'</span></div></div>';
+  h+='<div class="progress" id="barProg" title="'+esc(T2.jumpTip)+'"><i style="width:'+pct+'%"></i></div>';
+  h+=u.tib?'<div class="tib tib-box">'+esc(u.tib)+'</div>'
+    :'<div class="tib-box" style="font-family:system-ui;font-size:14px;color:var(--muted);opacity:.75">藏文原文待补 · 仅汉译逐句版</div>';
+  h+='<div class="answer">';
+  if(S.revealed){
+    h+='<p class="grp-tip">'+esc(T2.grpTip)+'</p>';
+    h+='<ul class="zh-list">';
+    cards.forEach(function(cc,idx){
+      var rating=S.ratings[cc.id], isStar=S.star.indexOf(cc.id)>=0;
+      h+='<li class="zh-row'+(S.focusId===cc.id?' focus':'')+'" data-id="'+cc.id+'">'
+        +'<span class="zh-num">'+(idx+1)+'</span>'
+        +'<div class="zh-body">'+esc(cc.zh)+'</div>'
+        +'<div class="zh-mini">'
+        +'<button class="sm'+(rating==='ok'?' picked':'')+'" data-r="ok" title="'+esc(T2.ok)+'">✓</button>'
+        +'<button class="sm'+(rating==='maybe'?' picked':'')+'" data-r="maybe" title="'+esc(T2.maybe)+'">?</button>'
+        +'<button class="sm'+(rating==='miss'?' picked':'')+'" data-r="miss" title="'+esc(T2.miss)+'">✗</button>'
+        +'<button class="sm'+(isStar?' picked':'')+'" data-star="1" title="'+esc(isStar?T2.starOn:T2.starOff)+'">★</button>'
+        +'</div></li>';
+    });
+    h+='</ul>';
+  }else{
+    h+='<div class="mask" id="mask">'+esc(T2.maskGroupPre+n+T2.maskGroupPost)+'</div>';
+  }
+  h+='</div>';
+  h+='<div class="actions">';
+  var spOn=AUDIO_ID===u.id&&AUDIO&&!AUDIO.paused;
+  h+='<button class="speakBtn'+(spOn?' on':'')+'" id="btnSpeak" title="朗读本段藏文（快捷键 P）">'+esc(spOn?T2.speakStop:T2.speak)+'</button>';
+  h+='<button class="primary" id="btnMain">'+(S.revealed?esc(pos<total-1?T2.next:T2.again):esc(T2.show))+'</button>';
+  h+='<button id="btnPrev">'+esc(T2.prev)+'</button>';
+  if(allRefs.length) h+='<button id="btnGloss" class="'+(S.showGloss?'on':'')+'">'+esc(T2.gloss)+' ('+allRefs.length+')</button>';
+  h+='</div>';
+  h+='<div class="speakMsg" id="speakMsg"></div>';
+  if(allRefs.length && S.showGloss){
+    h+='<details class="gloss" open><summary>'+esc(T2.grpRef)+'</summary><div class="body">';
+    allRefs.forEach(function(x){
+      h+='<div class="refblock"><div class="reftag">【'+esc(x.k)+'】</div><div>'+esc(x.t)+'</div></div>';
+    });
+    h+='</div></details>';
+  }
+  h+='</div>';
+  app.innerHTML=h;
+  bindCard();
+}
 function render(){
   syncChrome();
   var app=document.getElementById('app'), c=curCard(), T2=T();
@@ -418,6 +532,8 @@ function render(){
     app.innerHTML='<div class="card empty">'+(S.mode==='review'?T2.notReview:(S.mode==='star'?T2.notStar:T2.empty))+'</div>';
     return;
   }
+  var u=curUnit();
+  if(u && u.size>1){renderGroup(u, T2);return;}
   var pos=S.order.indexOf(c.id), total=S.order.length;
   var ref=refOf(c.pid), refs=refLines(ref);
   var rating=S.ratings[c.id], isStar=S.star.indexOf(c.id)>=0;
@@ -472,6 +588,7 @@ function render(){
 }
 function bindCard(){
   var c=curCard();if(!c)return;
+  var u=curUnit(), isGroup=u&&u.size>1;
   var by=function(id){return document.getElementById(id)};
   var main=function(){
     if(!S.revealed){S.revealed=true;render();return}
@@ -507,6 +624,35 @@ function bindCard(){
     var pos=S.order.indexOf(c.id);if(pos>0){S.cardId=S.order[pos-1];S.revealed=false;
       S.showGloss=false;S.myText='';save('cardId',S.cardId);render()}
   };
+  var bg=by('btnGloss');if(bg)bg.onclick=function(){
+    if(!S.revealed){S.revealed=true;S.showGloss=true}
+    else S.showGloss=!S.showGloss;
+    render();
+  };
+  if(isGroup){
+    document.querySelectorAll('.zh-row').forEach(function(row){
+      var id=+row.dataset.id;
+      row.querySelectorAll('.zh-mini button').forEach(function(b){
+        b.onclick=function(){
+          if(b.dataset.r){
+            var r=b.dataset.r;S.ratings[id]=r;save('ratings',S.ratings);
+            var ri=S.review.indexOf(id);
+            if(r==='miss'||r==='maybe'){if(ri<0)S.review.push(id)}
+            else if(ri>=0){S.review.splice(ri,1)}
+            save('review',S.review);
+            row.querySelectorAll('.zh-mini button[data-r]').forEach(function(x){x.classList.toggle('picked',x.dataset.r===r)});
+          }else if(b.dataset.star){
+            var si=S.star.indexOf(id);if(si>=0)S.star.splice(si,1);else S.star.push(id);
+            save('star',S.star);
+            b.classList.toggle('picked',si<0);
+            b.title=si<0?T().starOn:T().starOff;
+          }
+          syncChrome();
+        };
+      });
+    });
+    return;
+  }
   by('btnStar').onclick=function(){
     var i=S.star.indexOf(c.id);if(i>=0)S.star.splice(i,1);else S.star.push(c.id);
     save('star',S.star);render();
@@ -522,11 +668,6 @@ function bindCard(){
           +esc(T().typed)+'「'+esc(S.myText.trim())+'」；'+esc(T().ref)+'「'+esc(c.zh)+'」';
       }
     }};
-  var bg=by('btnGloss');if(bg)bg.onclick=function(){
-    if(!S.revealed){S.revealed=true;S.showGloss=true}
-    else S.showGloss=!S.showGloss;
-    render();
-  };
   document.querySelectorAll('.rate button').forEach(function(b){
     b.onclick=function(){
       var r=b.dataset.r;S.ratings[c.id]=r;save('ratings',S.ratings);
@@ -557,11 +698,13 @@ function closeSearch(){
   if(b){b.classList.remove('show');b.innerHTML=''}
 }
 function gotoSearchCard(id){
-  var c=cardById(id);if(!c)return;
+  var u=unitOf(id);if(!u)return;
+  var c=cardById(id)||u.cards[0];
   S.mode='all';S.glossOnly=false;
   if(S.work!=='all'&&c.v!==S.work)S.work=c.v;
-  S.cardId=id;S.revealed=false;S.showGloss=false;S.myText='';
-  save('cardId',id);save('work',S.work);
+  S.cardId=u.id;S.revealed=false;S.showGloss=false;S.myText='';
+  if(u.size>1){S.revealed=true;S.focusId=id}else{S.focusId=null}
+  save('cardId',S.cardId);save('work',S.work);
   buildOrder();render();closeSearch();
 }
 function doSearch(){
@@ -653,11 +796,27 @@ document.addEventListener('keydown',function(e){
     e.preventDefault();var b=document.getElementById('btnPrev');if(b)b.click();
   }else if(e.key==='1'||e.key==='2'||e.key==='3'){
     var r={'1':'ok','2':'maybe','3':'miss'}[e.key];
-    var b=document.querySelector('.rate button[data-r="'+r+'"]');if(b)b.click();
+    var b=document.querySelector('.rate button[data-r="'+r+'"]');
+    if(b){b.click();return}
+    var gu=curUnit();
+    if(gu&&gu.size>1){
+      var gid=(S.focusId&&gu.ids.indexOf(S.focusId)>=0)?S.focusId:gu.ids[0];
+      var grow=document.querySelector('.zh-row[data-id="'+gid+'"]');
+      var grb=grow&&grow.querySelector('.zh-mini button[data-r="'+r+'"]');
+      if(grb)grb.click();
+    }
   }else if(e.key==='c'||e.key==='C'){
     var b=document.getElementById('btnGloss');if(b)b.click();
   }else if(e.key==='s'||e.key==='S'){
-    var b=document.getElementById('btnStar');if(b)b.click();
+    var b=document.getElementById('btnStar');
+    if(b){b.click();return}
+    var su=curUnit();
+    if(su&&su.size>1){
+      var sid=(S.focusId&&su.ids.indexOf(S.focusId)>=0)?S.focusId:su.ids[0];
+      var srow=document.querySelector('.zh-row[data-id="'+sid+'"]');
+      var srb=srow&&srow.querySelector('.zh-mini button[data-star]');
+      if(srb)srb.click();
+    }
   }else if(e.key==='i'||e.key==='I'){
     var b=document.getElementById('btnInput');if(b)b.click();
   }else if(e.key==='p'||e.key==='P'){
@@ -713,7 +872,7 @@ function initPwa(){
 }
 window._lsAudio={state:function(){return {speed:S.speed,playing:AUDIO_ID!==null&&AUDIO&&!AUDIO.paused,
   audioId:AUDIO_ID,rate:AUDIO?AUDIO.playbackRate:null,idx:Object.keys(AUDIO_IDX).length}},
-  play:playSpeak,stop:stopSpeak,go:function(id){S.cardId=id;render()},variant:switchVariant};
+  play:playSpeak,stop:stopSpeak,go:function(id){var u=UNIT_OF[id];S.cardId=u?u.id:id;S.revealed=false;render()},variant:switchVariant};
 function applyCfg(){
   var full=CFG.title?CFG.title+' · 藏汉逐句自测':'藏汉对照逐句自测';
   if(CFG.title)document.title=full;

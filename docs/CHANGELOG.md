@@ -6,6 +6,16 @@
 格式：`[类型] 摘要 —— 影响范围（提交号 / 验证）`
 类型：`新增` / `修改` / `删除` / `修复`。
 
+## 2026-12-31（长句聚合段落对照呈现，R-19）
+
+| 类型 | 变更 | 影响范围 / 验证 |
+| --- | --- | --- |
+| 新增 | 长句易读呈现：相邻同藏文卡片自动聚合为「一段藏文 + 多句汉译分行」段落单元，逐句独立自评/收藏、整段发音、按句标注参考译注、搜索高亮命中句 | `shell/index.html`（`buildUnits`/`renderGroup`/`bindCard`/`buildOrder`/`gotoSearchCard`）；FR-17 |
+| 修改 | 导航与进度改按段落单元计；标题显示「N 句（M 段对照）」；快捷键 1/2/3/S 在聚合卡作用于焦点句 | `shell/index.html` `S.order`/`syncChrome`/`keydown` |
+| 修改 | SW 缓存指纹纳入 `shell/index.html` 的 sha1 前 12 位，内核升级自动刷新离线缓存 | `pipeline/build.py` `fp` |
+| 修复 | `needs_audio()` 扩充为藏文字母/数字/元音附标/下加字，排除 `༄༅།།` 装饰符，消除 b01、b35 误报 | `pipeline/validate.py` `TIB_CHAR` |
+| 修改 | 全站 39 部统一刷新内核并同步 `gh_publish/`，清理 199 个不再被引用的历史残留 OPUS | `refresh_all.py --all`；`validate.py` 39/39 PASS；Chromium CDP 22 项交互测试通过 |
+
 ## 2026-12-31（文档治理与交接）
 
 | 类型 | 变更 | 影响范围 / 验证 |

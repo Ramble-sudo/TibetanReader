@@ -55,11 +55,11 @@ audio_hash(tib) = sha1(norm_tib(tib).encode()).hexdigest()[:16]
 | `pipeline/run.sh` | 单本 build + validate + bookshelf 的一键入口 |
 | `tools/rebuild_pool_index.py` | 合成收尾：按清单扫描磁盘 OPUS，重建干净分片索引并报告缺失/失败 |
 
-`sw.js` 缓存名 = `key` 的 slug + 内容指纹（`cards` 数、所需 hash 集合、key 的 sha1 前 10 位），内容变化即触发新缓存，避免离线缓存串号。
+`sw.js` 缓存名 = `key` 的 slug + 内容指纹（`cards` 数、所需 hash 集合、key 的 sha1 前 10 位、`shell/index.html` 的 sha1 前 12 位），数据或内核变化即触发新缓存，避免离线缓存串号并保障前端升级生效。
 
 ## 4b. 软件内核
 
-前端功能全部在 `shell/index.html`（纯前端、无后端），以 `config.js` + 简繁 `app_data_*.js` + `audio/index.json` 驱动；功能需求规格（FR-01～FR-16）、数据契约与已知限制见 [FEATURES.md](FEATURES.md)。
+前端功能全部在 `shell/index.html`（纯前端、无后端），以 `config.js` + 简繁 `app_data_*.js` + `audio/index.json` 驱动；加载时 `buildUnits()` 把相邻同藏文卡片归并为段落单元（FR-17），`S.order` 按单元导航，逐句自评/收藏/搜索仍按原卡片 `id`。功能需求规格（FR-01～FR-17）、数据契约与已知限制见 [FEATURES.md](FEATURES.md)。
 
 ## 5. 关键设计决策（ADR 摘要）
 
@@ -67,7 +67,8 @@ audio_hash(tib) = sha1(norm_tib(tib).encode()).hexdigest()[:16]
 | --- | --- | --- |
 | OPUS 按**藏文内容 hash** 命名，而非卡片 id | 跨作品、跨版本复用同一句发音，池容量不随卡片数膨胀 | 改藏文正文必须重合成；`audio/index.json` 用 `id → hash文件名` 解耦 |
 | 简繁转换只作用于汉译，藏文强制还原 | opencc 会动藏文里的汉字标注，且藏文无简繁 | `write_app_data` 有断言保证简繁藏文一致 |
-| 允许 `tib=""` 的卡片存在 | b27/b32 存在科判、页码注、附錄、译者按语等纯汉译卡片 | `validate.py` 用 `needs_audio()`（含藏文字母）判定是否要求索引；`prepare_todo` 显式跳过空 `tib`（空串 hash 非空，否则会混入待合成清单） |
+| 允许 `tib=""` 的卡片存在 | b27/b32 存在科判、页码注、附錄、译者按语等纯汉译卡片 | `validate.py` 用 `needs_audio()`（含藏文字母/数字/元音附标，排除 `༄༅།།` 装饰符）判定是否要求索引；`prepare_todo` 显式跳过空 `tib`（空串 hash 非空，否则会混入待合成清单） |
+| 长句按呈现层聚合而非改写 `tib` | b27 原典有 146 个 200+ 字无 `།` 长段，自动规则切分不可靠 | `shell/index.html` `buildUnits()`/`renderGroup()` 归并相邻同藏文卡片；不动 `tib` 与音频 hash，零重合成 |
 | 分片索引内存合并、不写 `index.json` | 多进程并发写全局索引会相互覆盖 | 收尾需重建干净索引；`pool.py merge` 可合并并清理分片 |
 | `--allow-missing` 仅用于 `refresh_all.py` | 全站刷新时个别作品可能仍有缺句，不应阻塞其它作品 | 发布前仍须 `validate.py` 全 PASS |
 | 多译版本用独立文件而非字段开关 | 卡片结构与逐句 UI 对齐，避免主流程分叉 | `SPECIAL` 表集中维护映射 |

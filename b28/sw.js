@@ -1,5 +1,5 @@
 /* 藏汉对照逐句自测 · 离线缓存 Service Worker */
-var CACHE = 'tr-b28-v1-81deb19b5a';
+var CACHE = 'tr-b28-v1-41a4fc8752';
 var ASSETS = [
   'index.html',
   'config.js',
